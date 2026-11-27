@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ReelRealm | Movie Reviews</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b0b14;
+            color: white;
+        }
+
+        header {
+            background: #151523;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            color: #a78bfa;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+        }
+
+        nav a:hover {
+            color: #a78bfa;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 75px 20px;
+            background: linear-gradient(
+                135deg, #25134d, #111827
+            );
+        }
+
+        .hero h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #c4c4d4;
+            margin-bottom: 25px;
+        }
+
+        .hero button {
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .filters {
+            text-align: center;
+            padding: 30px 10px;
+        }
+
+        .filters button {
+            background: #252538;
+            color: white;
+            border: 1px solid #44445a;
+            padding: 10px 18px;
+            margin: 5px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .filters button:hover {
+            background: #8b5cf6;
+        }
+
+        .container {
+            padding: 20px 8%;
+        }
+
+        .container h2 {
+            margin-bottom: 25px;
+            color: #c4b5fd;
+        }
+
+        .reviews {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: #171725;
+            border: 1px solid #303044;
+            border-radius: 14px;
+            padding: 22px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #8b5cf6;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .category {
+            color: #a78bfa;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .rating {
+            color: #facc15;
+            margin: 12px 0;
+            font-weight: bold;
+        }
+
+        .card p {
+            color: #c4c4d4;
+            line-height: 1.6;
+        }
+
+        .about {
+            line-height: 1.8;
+            color: #c4c4d4;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            background: #151523;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>ReelRealm</h1>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h2>Enter the World of Cinema</h2>
+
+        <p>
+            Marvel, DC, movies and web series.
+            Discover your next favourite story.
+        </p>
+
+        <button onclick="showReviews()">
+            Explore Reviews
+        </button>
+    </section>
+
+    <section class="filters">
+        <button onclick="filterReviews('all')">
+            All Reviews
+        </button>
+
+        <button onclick="filterReviews('marvel')">
+            Marvel
+        </button>
+
+        <button onclick="filterReviews('dc')">
+            DC
+        </button>
+
+        <button onclick="filterReviews('series')">
+            Web Series
+        </button>
+    </section>
+
+    <section class="container" id="reviews">
+        <h2>Latest Reviews</h2>
+
+        <div class="reviews">
+
+            <div class="card" data-category="marvel">
+                <h3>Avengers: Endgame</h3>
+
+                <div class="category">Marvel Movie</div>
+
+                <p>
+                    An emotional superhero adventure
+                    with exciting action and a powerful
+                    conclusion to a long journey.
+                </p>
+
+                <div class="rating">Rating: 9.5/10</div>
+            </div>
+
+            <div class="card" data-category="marvel">
+                <h3>Spider-Man: No Way Home</h3>
+
+                <div class="category">Marvel Movie</div>
+
+                <p>
+                    A fun and emotional Spider-Man
+                    story filled with action,
+                    surprises and memorable moments.
+                </p>
+
+                <div class="rating">Rating: 9/10</div>
+            </div>
+
+            <div class="card" data-category="dc">
+                <h3>The Dark Knight</h3>
+
+                <div class="category">DC Movie</div>
+
+                <p>
+                    A gripping superhero crime drama
+                    with excellent suspense,
+                    storytelling and performances.
+                </p>
+
+                <div class="rating">Rating: 9.5/10</div>
+            </div>
+
+            <div class="card" data-category="dc">
+                <h3>Man of Steel</h3>
+
+                <div class="category">DC Movie</div>
+
+                <p>
+                    A powerful Superman origin story
+                    with impressive visuals
+                    and spectacular action.
+                </p>
+
+                <div class="rating">Rating: 8/10</div>
+            </div>
+
+            <div class="card" data-category="series">
+                <h3>Loki</h3>
+
+                <div class="category">Marvel Web Series</div>
+
+                <p>
+                    A creative time-travel adventure
+                    with mystery, interesting characters
+                    and a unique storyline.
+                </p>
+
+                <div class="rating">Rating: 9/10</div>
+            </div>
+
+            <div class="card" data-category="series">
+                <h3>Peacemaker</h3>
+
+                <div class="category">DC Web Series</div>
+
+                <p>
+                    An unusual superhero series
+                    mixing comedy, action
+                    and entertaining characters.
+                </p>
+
+                <div class="rating">Rating: 8.5/10</div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="container" id="about">
+        <h2>About ReelRealm</h2>
+
+        <p class="about">
+            Welcome to ReelRealm!
+
+            I am Krishna Gopal, and this website
+            is dedicated to reviewing Marvel and DC
+            movies and web series.
+
+            Here you can explore movie reviews,
+            ratings and opinions about your
+            favourite superhero stories.
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2026 ReelRealm</p>
+        <p>Created by Krishna Gopal | Section AJ1</p>
+    </footer>
+
+    <script>
+        function filterReviews(category) {
+            const cards = document.querySelectorAll(".card");
+
+            cards.forEach(function(card) {
+                if (
+                    category === "all" ||
+                    card.dataset.category === category
+                ) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        function showReviews() {
+            document.getElementById("reviews").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+    </script>
+
+</body>
+</html>
